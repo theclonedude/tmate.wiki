@@ -16,7 +16,7 @@ The `url` corresponds to the endpoint tmate should send events to, and the `user
 
 ## Event payload and semantics
 
-All events are sent with the following payload:
+All events are sent with the following payload structure:
 
 ```
 {
