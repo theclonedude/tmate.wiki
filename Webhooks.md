@@ -154,5 +154,5 @@ The `session_stats` event is sent to provide aggregate statistics on service qua
 * `entity_id` is the session id.
 * `id` is the client id. If `id` is `null`, the statistics corresponds to the tmate host.
 * `latency` gives aggregate statistics on latency,  measured every 10 seconds by sending a ping packet to the clients and host. If the client id is not null, the latency corresponds to the **end-to-end** latency, that is `client latency + host latency`, which is the perceived latency by the client. If the client id is null, the latency corresponds only to the host latency.
-* `n` is the number of samples acquired.
+* `n` is the number of samples acquired. Samples are taken every 10s.
 * `mean`, `stddev`, `median`, `p90` and `p99` are the mean, standard deviation, median, 90th percentile, and 99th percentile.
