@@ -45,14 +45,14 @@ The following describes the different events.
   userdata: "some private data",
   entity_id: "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
   params: {
-    "stoken": "gX5RFpICOE9n0tLMD0WDrOQe0",
-    "stoken_ro": "ro-QX35Q8ukrxz2MlDz7PewujUQ9",
-    "ssh_cmd_fmt": "ssh %s@ny2.tmate.io",
-    "web_url_fmt": "https://tmate.io/t/%s",
-    "reconnected": false,
-    "pubkey": "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmkI6dXmASqzN6yqHjOME5unKxOhJblZY2wja6tCLY002IHvY=",
-    "ip_address": "74.64.123.124",
-    "client_version": "2.2.1"
+    stoken: "gX5RFpICOE9n0tLMD0WDrOQe0",
+    stoken_ro: "ro-QX35Q8ukrxz2MlDz7PewujUQ9",
+    ssh_cmd_fmt: "ssh %s@ny2.tmate.io",
+    web_url_fmt: "https://tmate.io/t/%s",
+    reconnected: false,
+    pubkey: "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmkI6dXmASqzN6yqHjOME5unKxOhJblZY2wja6tCLY002IHvY=",
+    ip_address: "74.64.123.124",
+    client_version: "2.2.1"
   }
 }
 ```
@@ -132,18 +132,18 @@ The `session_left` event is sent when a client disconnects from a tmate session.
 
 ```
 {
-  "type": "session_stats",
-  "userdata": "sometoken",
-  "entity_id": "edd54332-f5da-11e5-b01e-04018f4b2301"
-  "params": {
-    "id": "76ee3600-f5dc-11e5-a64d-04018f4b2301"
-    "latency": {
-      "n": 53,
-      "mean": 26.11320754716981,
-      "stddev": 3.3262382157076864,
-      "median": 25,
-      "p90": 31,
-      "p99": 35
+  type: "session_stats",
+  userdata: "sometoken",
+  entity_id: "edd54332-f5da-11e5-b01e-04018f4b2301"
+  params: {
+    id: "76ee3600-f5dc-11e5-a64d-04018f4b2301"
+    latency: {
+      n: 53,
+      mean: 26.11320754716981,
+      stddev: 3.3262382157076864,
+      median: 25,
+      p90: 31,
+      p99: 35
     }
   }
 }
@@ -153,6 +153,6 @@ The `session_stats` event is sent to provide aggregate statistics on service qua
 
 * `entity_id` is the session id.
 * `id` is the client id. If `id` is `null`, the statistics corresponds to the tmate host.
-* `latency` gives aggregate statistics on latency,  measured every 10 seconds by sending a ping packet to the clients and host. If the client id is not null, the latency corresponds to the **end-to-end** latency, that is `client latency + host latency`, which is the perceived latency by the client. If the client id is null, the latency corresponds only to the host latency.
+* `latency` gives aggregate statistics on latency,  measured every 10 seconds by sending a ping packet to the clients and host. If the client id is not null, the latency corresponds to the **end-to-end** latency, that is `client latency + host latency`, which is the perceived latency by the client. If the client id is `null`, the latency corresponds only to the host latency.
 * `n` is the number of samples acquired. Samples are taken every 10s.
 * `mean`, `stddev`, `median`, `p90` and `p99` are the mean, standard deviation, median, 90th percentile, and 99th percentile.
