@@ -29,7 +29,7 @@ All events are sent with the following payload:
 
 The `type` denotes the event type (e.g. `session_register`), `entity_id` is the corresponding event entity (e.g. the `session_id`), `userdata` corresponds to the string from the `~/.tmate.conf` file, and `params` is a hash containing additional event data.
 
-For each event, tmate.io sends the JSON payload to the configured endpoint, and expects a 200 HTTP response code. On failure, it will retry sending that event 5 times maximum, sleeping 3 seconds between tries. If the maximum amount of tries is reached, the failed event is discarded, and the next event is sent over.
+For each event, tmate.io sends the JSON payload to the configured endpoint, and expects a 2xx HTTP response code. On failure, it will retry sending that event 5 times maximum, sleeping 3 seconds between tries. If the maximum amount of tries is reached, the failed event is discarded, and the next event is sent over.
 
 For this reason, **you must be tolerant to receiving the same event twice**.
 
