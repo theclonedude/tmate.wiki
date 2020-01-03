@@ -20,10 +20,10 @@ All events are sent with the following payload structure:
 
 ```
 {
-  type: "event_type",
-  entity_id: "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
-  userdata: "some private data",
-  params: {...},
+  "type": "event_type",
+  "entity_id": "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
+  "userdata": "some private data",
+  "params": {...},
 }
 ```
 
@@ -41,18 +41,18 @@ The following describes the different events.
 
 ```
 {
-  type: "session_register",
-  userdata: "some private data",
-  entity_id: "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
-  params: {
-    stoken: "gX5RFpICOE9n0tLMD0WDrOQe0",
-    stoken_ro: "ro-QX35Q8ukrxz2MlDz7PewujUQ9",
-    ssh_cmd_fmt: "ssh %s@ny2.tmate.io",
-    web_url_fmt: "https://tmate.io/t/%s",
-    reconnected: false,
-    pubkey: "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmkI6dXmASqzN6yqHjOME5unKxOhJblZY2wja6tCLY002IHvY=",
-    ip_address: "74.64.123.124",
-    client_version: "2.2.1"
+  "type": "session_register",
+  "userdata": "some private data",
+  "entity_id": "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
+  "params": {
+    "stoken": "gX5RFpICOE9n0tLMD0WDrOQe0",
+    "stoken_ro": "ro-QX35Q8ukrxz2MlDz7PewujUQ9",
+    "ssh_cmd_fmt": "ssh %s@ny2.tmate.io",
+    "web_url_fmt": "https://tmate.io/t/%s",
+    "reconnected": false,
+    "pubkey": "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmkI6dXmASqzN6yqHjOME5unKxOhJblZY2wja6tCLY002IHvY=",
+    "ip_address": "74.64.123.124",
+    "client_version": "2.2.1"
   }
 }
 ```
@@ -73,10 +73,10 @@ The `session_register` event is sent when a new session is created **or when a s
 
 ```
 {
-  type: "session_close",
-  userdata: "some private data",
-  entity_id: "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
-  params: {}
+  "type": "session_close",
+  "userdata": "some private data",
+  "entity_id": "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
+  "params": {}
 }
 ```
 
@@ -88,15 +88,15 @@ The `session_close` event is sent when the host closes the session. No reconnect
 
 ```
 {
-  type: "session_join",
-  userdata: "some private data",
-  entity_id: "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
-  params: {
-    id: "76ee3600-f5dc-11e5-a64d-04018f4b2301"
-    readonly: false,
-    type: "web",
-    identity: "76ee0360-f5dc-11e5-bed2-04018f4b2301",
-    ip_address: "74.64.126.154",
+  "type": "session_join",
+  "userdata": "some private data",
+  "entity_id": "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
+  "params": {
+    "id": "76ee3600-f5dc-11e5-a64d-04018f4b2301"
+    "readonly": false,
+    "type": "web",
+    "identity": "76ee0360-f5dc-11e5-bed2-04018f4b2301",
+    "ip_address": "74.64.126.154"
   }
 }
 ```
@@ -114,11 +114,11 @@ The `session_join` event is sent when a client connects to a tmate session.
 
 ```
 {
-  type: "session_left",
-  userdata: "some private data",
-  entity_id: "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
-  params: {
-    id: "76ee3600-f5dc-11e5-a64d-04018f4b2301"
+  "type": "session_left",
+  "userdata": "some private data",
+  "entity_id": "d8d1cbb2-f5d6-11e5-b8f0-888888888788",
+  "params": {
+    "id": "76ee3600-f5dc-11e5-a64d-04018f4b2301"
   }
 }
 ```
@@ -132,18 +132,18 @@ The `session_left` event is sent when a client disconnects from a tmate session.
 
 ```
 {
-  type: "session_stats",
-  userdata: "sometoken",
-  entity_id: "edd54332-f5da-11e5-b01e-04018f4b2301"
-  params: {
-    id: "76ee3600-f5dc-11e5-a64d-04018f4b2301"
-    latency: {
-      n: 53,
-      mean: 26.11320754716981,
-      stddev: 3.3262382157076864,
-      median: 25,
-      p90: 31,
-      p99: 35
+  "type": "session_stats",
+  "userdata": "sometoken",
+  "entity_id": "edd54332-f5da-11e5-b01e-04018f4b2301"
+  "params": {
+    "id": "76ee3600-f5dc-11e5-a64d-04018f4b2301"
+    "latency": {
+      "n": 53,
+      "mean": 26.11320754716981,
+      "stddev": 3.3262382157076864,
+      "median": 25,
+      "p90": 31,
+      "p99": 35
     }
   }
 }
